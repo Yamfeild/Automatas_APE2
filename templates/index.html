@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Práctica 2 - Autómatas</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+    <h2>Análisis de Estructuras Formales</h2>
+    <p class="text-muted">Estudiante: David Guaman </p>
+    
+    <form method="POST" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label>Alfabeto (separado por comas):</label>
+            <input type="text" name="alfabeto" class="form-control" placeholder="a,b">
+        </div>
+        <div class="mb-3">
+            <label>Longitud Máxima (n):</label>
+            <input type="number" name="n" class="form-control" value="2">
+        </div>
+        <div class="d-flex gap-2">
+            <button name="operacion" value="generar" class="btn btn-primary">Generar Cadenas</button>
+            <button name="operacion" value="kleene" class="btn btn-success">Clausura de Kleene</button>
+        </div>
+    </form>
+
+    {% if resultado %}
+    <div class="mt-4 alert alert-info">
+        <h4>Resultado de {{ op }}:</h4>
+        <p>{{ resultado | join(', ') }}</p>
+        <strong>Total de cadenas: {{ resultado | length }}</strong>
+    </div>
+    {% endif %}
+</body>
+</html>
