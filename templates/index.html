@@ -6,28 +6,72 @@
 </head>
 <body class="container mt-5">
     <h2>Análisis de Estructuras Formales</h2>
-    <p class="text-muted">Estudiante: David Guaman </p>
     
     <form method="POST" class="card p-4 shadow-sm">
         <div class="mb-3">
-            <label>Alfabeto (separado por comas):</label>
-            <input type="text" name="alfabeto" class="form-control" placeholder="a,b">
+            <label class="form-label">Alfabeto (separado por comas):</label>
+            <input type="text" name="alfabeto" class="form-control" placeholder="a,b" value="{{ request.form.alfabeto or '' }}">
         </div>
-        <div class="mb-3">
-            <label>Longitud Máxima (n):</label>
-            <input type="number" name="n" class="form-control" value="2">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Longitud Máxima (n):</label>
+                <input type="number" name="n" class="form-control" min="0" value="{{ request.form.n or 2 }}">
+            </div>
+            <div class="col-md-8">
+                <label class="form-label">Segundo lenguaje (separado por comas):</label>
+                <input type="text" name="lenguaje2" class="form-control" placeholder="x,y,z" value="{{ request.form.lenguaje2 or '' }}">
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Cadena para pertenencia:</label>
+                <input type="text" name="cadena" class="form-control" placeholder="abc" value="{{ request.form.cadena or '' }}">
+            </div>
         </div>
-        <div class="d-flex gap-2">
-            <button name="operacion" value="generar" class="btn btn-primary">Generar Cadenas</button>
-            <button name="operacion" value="kleene" class="btn btn-success">Clausura de Kleene</button>
+        <div class="btn-group mt-4 w-100" role="group">
+            <button type="submit" name="operacion" value="generar" class="btn btn-outline-primary">generar_cadenas</button>
+            <button type="submit" name="operacion" value="union" class="btn btn-outline-primary">union</button>
+            <button type="submit" name="operacion" value="concat" class="btn btn-outline-primary">concatenacion</button>
+            <button type="submit" name="operacion" value="kleene_star" class="btn btn-outline-primary">kleene_star</button>
+            <button type="submit" name="operacion" value="kleene_plus" class="btn btn-outline-primary">kleene_plus</button>
+            <button type="submit" name="operacion" value="pertenencia" class="btn btn-outline-primary">pertenencia</button>
+            <button type="submit" name="operacion" value="crecimiento" class="btn btn-outline-info">analizar_crecimiento</button>
         </div>
     </form>
 
-    {% if resultado %}
+    {% if tipo == 'pertenencia' and pertenece is not none %}
     <div class="mt-4 alert alert-info">
-        <h4>Resultado de {{ op }}:</h4>
+        <h4>Resultado de pertenencia:</h4>
+        <p>La cadena <strong>{{ request.form.cadena }}</strong> {% if pertenece %}pertenece{% else %}no pertenece{% endif %} al lenguaje.</p>
+    </div>
+    {% elif resultado %}
+    <div class="mt-4 alert alert-info">
+        <h4>Resultado de {{ tipo | replace('_', ' ') | title }}:</h4>
         <p>{{ resultado | join(', ') }}</p>
         <strong>Total de cadenas: {{ resultado | length }}</strong>
+    </div>
+    {% endif %}
+
+    {% if crecimiento %}
+    <div class="mt-4 card shadow-sm">
+        <div class="card-body">
+            <h4 class="card-title">Crecimiento de L*</h4>
+            <p>Se calculó el tamaño de L* hasta 5 iteraciones.</p>
+            <table class="table table-bordered table-sm mb-0">
+                <thead>
+                    <tr>
+                        <th>Iteración</th>
+                        <th>Total de cadenas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in crecimiento %}
+                    <tr>
+                        <td>{{ item.iteracion }}</td>
+                        <td>{{ item.cantidad }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
     {% endif %}
 </body>
